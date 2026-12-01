@@ -54,7 +54,7 @@ outputs:
         - python {{ python_min }}
       run:
         - python >={{ python_min }},<=3.13
-        - packmol >=20.15
+        - packmol >=20.15,<22
         - py3dmol
         - {{ pin_subpackage('mbuild-base', exact=True) }}
 
