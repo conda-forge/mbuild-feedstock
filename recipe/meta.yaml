@@ -1,6 +1,5 @@
 {% set name = "mbuild" %}
 {% set version = "1.4.0" %}
-{% set python_min = "3.11" %}
 
 package:
   name: mbuild-split
@@ -11,7 +10,7 @@ source:
   sha256: f3a473f0a2e44b5af114ff92680cf3babf4c841db0035eeb28d857c05b8d9142
 
 build:
-  number: 0
+  number: 1  
 
 outputs:
   - name: mbuild-base
@@ -55,7 +54,7 @@ outputs:
         - python {{ python_min }}
       run:
         - python >={{ python_min }},<=3.14
-        - packmol >=20.15
+        - packmol >=20.15,<22
         - py3dmol
         - {{ pin_subpackage('mbuild-base', exact=True) }}
 
